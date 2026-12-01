@@ -1,0 +1,319 @@
+{
+  "name": "siyuan-notes",
+  "displayName": "SiYuan Notes",
+  "description": "Browse, render, and block-edit SiYuan Notes inside Antigravity / VS Code with live KaTeX, images, Dynamic Island quoting, @-searchable index, and Agent action inbox.",
+  "version": "1.0.0",
+  "publisher": "AwaSubaruuuuuu",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AwaSubaruuuuuu/siyuan-notes-ide.git"
+  },
+  "homepage": "https://github.com/AwaSubaruuuuuu/siyuan-notes-ide#readme",
+  "bugs": {
+    "url": "https://github.com/AwaSubaruuuuuu/siyuan-notes-ide/issues"
+  },
+  "keywords": [
+    "siyuan",
+    "siyuan-note",
+    "notes",
+    "markdown",
+    "knowledge-base",
+    "katex",
+    "agent",
+    "ai",
+    "antigravity"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Notebooks",
+    "Other"
+  ],
+  "activationEvents": [
+    "onFileSystem:siyuan-doc",
+    "onFileSystem:siyuan-block"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "siyuanNotes",
+          "title": "思源笔记",
+          "icon": "media/siyuan.svg"
+        }
+      ]
+    },
+    "views": {
+      "siyuanNotes": [
+        {
+          "id": "siyuanNotes.explorer",
+          "name": "笔记",
+          "icon": "$(notebook)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "siyuanNotes.refresh",
+        "title": "刷新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "siyuanNotes.search",
+        "title": "搜索文档",
+        "icon": "$(search)"
+      },
+      {
+        "command": "siyuanNotes.newDoc",
+        "title": "新建文档",
+        "icon": "$(add)"
+      },
+      {
+        "command": "siyuanNotes.newSubDoc",
+        "title": "在此文档下新建子文档",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "siyuanNotes.openDoc",
+        "title": "打开思源文档"
+      },
+      {
+        "command": "siyuanNotes.openDocPage",
+        "title": "在 IDE 中打开思源页面",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "siyuanNotes.openDocPageNewTab",
+        "title": "在新标签页打开思源页面"
+      },
+      {
+        "command": "siyuanNotes.openDocMarkdown",
+        "title": "以 Markdown 源码打开",
+        "icon": "$(markdown)"
+      },
+      {
+        "command": "siyuanNotes.openInSiYuan",
+        "title": "在思源客户端中打开",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "siyuanNotes.openWebInBrowser",
+        "title": "在浏览器中打开思源工作区",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "siyuanNotes.checkConnection",
+        "title": "检查思源连接"
+      },
+      {
+        "command": "siyuanNotes.inspectAgentCommands",
+        "title": "思源笔记：探测并绑定 Toggle Agent 命令"
+      },
+      {
+        "command": "siyuanNotes.initAgentRules",
+        "title": "思源笔记：为当前工作区初始化 AGENTS.md 规则"
+      },
+      {
+        "command": "siyuanNotes.syncNotesIndex",
+        "title": "思源笔记：立即同步 @ 笔记索引"
+      },
+      {
+        "command": "siyuanNotes.clearLocalCache",
+        "title": "思源笔记：清理 SiyuanExtensionLocal 缓存"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "siyuanNotes.refresh",
+          "when": "view == siyuanNotes.explorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "siyuanNotes.search",
+          "when": "view == siyuanNotes.explorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "siyuanNotes.newDoc",
+          "when": "view == siyuanNotes.explorer",
+          "group": "navigation@3"
+        },
+        {
+          "command": "siyuanNotes.openWebInBrowser",
+          "when": "view == siyuanNotes.explorer",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "siyuanNotes.openDocPage",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "inline@1"
+        },
+        {
+          "command": "siyuanNotes.openDocMarkdown",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "inline@2"
+        },
+        {
+          "command": "siyuanNotes.openDocPage",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "1_open@1"
+        },
+        {
+          "command": "siyuanNotes.openDocPageNewTab",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "1_open@2"
+        },
+        {
+          "command": "siyuanNotes.openDocMarkdown",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "1_open@3"
+        },
+        {
+          "command": "siyuanNotes.newSubDoc",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "siyuanNotes.openInSiYuan",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanDoc",
+          "group": "3_external@1"
+        },
+        {
+          "command": "siyuanNotes.newDoc",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanNotebook",
+          "group": "1_edit@1"
+        },
+        {
+          "command": "siyuanNotes.refresh",
+          "when": "view == siyuanNotes.explorer && viewItem == siyuanNotebook",
+          "group": "2_refresh@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "siyuanNotes.openDocPage",
+          "when": "resourceScheme == siyuan-doc || resourceScheme == siyuan-block",
+          "group": "navigation@1"
+        },
+        {
+          "command": "siyuanNotes.openInSiYuan",
+          "when": "resourceScheme == siyuan-doc || resourceScheme == siyuan-block",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "siyuanNotes.openDoc",
+          "when": "false"
+        },
+        {
+          "command": "siyuanNotes.openDocPage",
+          "when": "false"
+        },
+        {
+          "command": "siyuanNotes.openDocPageNewTab",
+          "when": "false"
+        },
+        {
+          "command": "siyuanNotes.openDocMarkdown",
+          "when": "false"
+        },
+        {
+          "command": "siyuanNotes.newSubDoc",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SiYuan Notes",
+      "properties": {
+        "siyuanNotes.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:6806",
+          "description": "思源内核地址（末尾不要带 /）"
+        },
+        "siyuanNotes.token": {
+          "type": "string",
+          "default": "",
+          "description": "API token（本机 127.0.0.1 默认可留空；若开启了访问鉴权则填 思源 设置 - 鉴权 - API token）"
+        },
+        "siyuanNotes.openMode": {
+          "type": "string",
+          "enum": [
+            "page",
+            "markdown"
+          ],
+          "enumDescriptions": [
+            "渲染思源富文本页面，支持块级就地编辑与实时同步",
+            "打开为纯文本 Markdown 源码"
+          ],
+          "default": "page",
+          "description": "点击侧边栏文档时的默认打开方式"
+        },
+        "siyuanNotes.reusePageTab": {
+          "type": "boolean",
+          "default": true,
+          "description": "打开思源页面时复用同一个标签页（省内存、切换更快；关闭则每篇文档开独立标签页）"
+        },
+        "siyuanNotes.markdownFormat": {
+          "type": "string",
+          "enum": [
+            "clean",
+            "kramdown"
+          ],
+          "enumDescriptions": [
+            "干净的标准 Markdown（exportMdContent，易读无 IAL 标记）",
+            "思源原生 Kramdown（带 {: id=\"...\"} 块属性，适合无损块级写回）"
+          ],
+          "default": "clean",
+          "description": "以 Markdown 源码打开时的读取格式"
+        },
+        "siyuanNotes.writeMode": {
+          "type": "string",
+          "enum": [
+            "update",
+            "copy"
+          ],
+          "enumDescriptions": [
+            "整篇写回原文档（updateBlock）",
+            "另存为新的草稿文档，不改动原文档"
+          ],
+          "default": "update",
+          "description": "Markdown 源码模式保存时的处理方式"
+        },
+        "siyuanNotes.copyPath": {
+          "type": "string",
+          "default": "/IDE 草稿",
+          "description": "copy 模式下新文档的父路径"
+        },
+        "siyuanNotes.agentCommand": {
+          "type": "string",
+          "default": "",
+          "description": "可选：自定义发送选中文本给 Agent 面板的 IDE 命令 ID（留空则自动探测 Antigravity / VS Code Chat 命令）"
+        },
+        "siyuanNotes.syncNotesIndex": {
+          "type": "boolean",
+          "default": true,
+          "description": "自动将思源全部文档的纯文本 Markdown 实时增量镜像到 SiyuanExtensionLocal/notes/，以便在 Toggle Agent 中直接用 @文档名 模糊搜索并同时引用多篇思源页面"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
